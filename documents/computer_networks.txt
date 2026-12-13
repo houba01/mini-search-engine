@@ -1,0 +1,3 @@
+Computer Networks connect computers and devices.
+Networks allow information to be shared.
+Network security protects data from unauthorized access.

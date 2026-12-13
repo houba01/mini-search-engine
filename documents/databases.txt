@@ -1,0 +1,3 @@
+A database stores and organizes information.
+SQL is used to manage and retrieve data.
+Database systems provide data security.
