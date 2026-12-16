@@ -1,6 +1,32 @@
+
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
 .venv/
 venv/
+env/
+
+# Environment variables
 .env
-.pytest_cache/
+.env.*
+
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/
+
+# Cache and temporary files
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

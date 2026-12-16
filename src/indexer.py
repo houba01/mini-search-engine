@@ -11,13 +11,13 @@ class Indexer:
     def build_index(self, documents):
         self.inverted_index.clear()
 
-        for document_name, content in documents.items():
-            frequencies = TextProcessor.get_word_frequencies(content)
+        for filename, content in documents.items():
+            frequencies = TextProcessor.word_frequencies(content)
 
             for word, frequency in frequencies.items():
-                self.inverted_index[word][document_name] = frequency
+                self.inverted_index[word][filename] = frequency
 
         return self.inverted_index
 
-    def get_index(self):
-        return dict(self.inverted_index)
+    def get_postings(self, word):
+        return self.inverted_index.get(word, {})

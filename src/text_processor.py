@@ -5,20 +5,35 @@ from collections import Counter
 
 class TextProcessor:
 
+    STOP_WORDS = {
+        "a", "an", "the", "and", "or", "but",
+        "is", "are", "was", "were", "be", "been",
+        "being", "am",
+        "how", "what", "when", "where", "why",
+        "which", "who",
+        "can", "could", "should", "would",
+        "do", "does", "did",
+        "have", "has", "had",
+        "to", "of", "in", "on", "at", "by",
+        "for", "from", "with", "about", "into",
+        "as", "this", "that", "these", "those",
+        "it", "its", "we", "they", "them",
+        "their", "our", "you", "your",
+    }
+
     @staticmethod
-    def normalize(text: str) -> str:
-        """Convert text to lowercase and remove unnecessary symbols."""
+    def tokenize(text):
         text = text.lower()
-        text = re.sub(r"[^a-z0-9\s]", " ", text)
-        text = re.sub(r"\s+", " ", text)
-        return text.strip()
+
+        words = re.findall(r"[a-z0-9]+", text)
+
+        return [
+            word for word in words
+            if word not in TextProcessor.STOP_WORDS
+        ]
 
     @staticmethod
-    def tokenize(text: str) -> list[str]:
-        """Split normalized text into individual words."""
-        return TextProcessor.normalize(text).split()
+    def word_frequencies(text):
+        tokens = TextProcessor.tokenize(text)
 
-    @staticmethod
-    def get_word_frequencies(text: str) -> Counter:
-        """Count how many times each word appears."""
-        return Counter(TextProcessor.tokenize(text))
+        return Counter(tokens)

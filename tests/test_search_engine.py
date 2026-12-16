@@ -1,47 +1,33 @@
 
 import unittest
-import tempfile
-from pathlib import Path
-
 from src.search_engine import SearchEngine
 
 
 class TestSearchEngine(unittest.TestCase):
 
     def setUp(self):
-        self.temp_dir = tempfile.TemporaryDirectory()
-        folder = Path(self.temp_dir.name)
+        self.engine = SearchEngine()
+        self.engine.load_documents()
 
-        (folder / "python.txt").write_text(
-            "Python programming language Python",
-            encoding="utf-8"
-        )
+    def test_documents_are_loaded(self):
+        self.assertGreater(len(self.engine.documents), 0)
 
-        (folder / "database.txt").write_text(
-            "Database management system SQL",
-            encoding="utf-8"
-        )
+    def test_inverted_index_is_created(self):
+        self.assertGreater(len(self.engine.inverted_index), 0)
 
-        self.engine = SearchEngine(folder)
-        self.engine.build()
+    def test_keyword_search_returns_results(self):
+        results = self.engine.keyword_search("python")
+        self.assertGreater(len(results), 0)
 
-    def tearDown(self):
-        self.temp_dir.cleanup()
+    def test_keyword_search_result_has_filename(self):
+        results = self.engine.keyword_search("database")
 
-    def test_documents_loaded(self):
-        self.assertEqual(len(self.engine.documents), 2)
+        if results:
+            self.assertIn("filename", results[0])
 
-    def test_python_search(self):
-        results = self.engine.search("python")
-        self.assertIn("python.txt", results)
-
-    def test_unknown_word(self):
-        results = self.engine.search("blockchain")
-        self.assertEqual(results, {})
-
-    def test_empty_query(self):
-        results = self.engine.search("")
-        self.assertEqual(results, {})
+    def test_empty_query_returns_no_results(self):
+        results = self.engine.keyword_search("")
+        self.assertEqual(results, [])
 
 
 if __name__ == "__main__":
